@@ -32,6 +32,63 @@
 		},
 	],
 	"env": {
+		"d1_matched_default": {
+			"name": "emdash-perf-fixture-d1-dfw-default",
+			"vars": {
+				"EMDASH_QUERY_LOG": "1",
+				"EMDASH_FIXTURE_TARGET": "d1",
+				"EMDASH_DISABLE_REQUEST_CACHE": "1",
+			},
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "emdash-probe-wnam",
+					"database_id": "fc5a6d79-ba7f-431f-b5c5-717ec385b002",
+				},
+			],
+			"r2_buckets": [
+				{
+					"binding": "MEDIA",
+					"bucket_name": "emdash-perf-fixture-media",
+				},
+			],
+			"kv_namespaces": [
+				{
+					"binding": "SESSION",
+					"id": "ff2a15805e4b48b289bc95f5badd6649",
+				},
+			],
+		},
+		"d1_matched": {
+			"name": "emdash-perf-fixture-d1-dfw",
+			"vars": {
+				"EMDASH_QUERY_LOG": "1",
+				"EMDASH_FIXTURE_TARGET": "d1",
+				"EMDASH_DISABLE_REQUEST_CACHE": "1",
+			},
+			"placement": {
+				"region": "gcp:us-south1",
+			},
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "emdash-probe-wnam",
+					"database_id": "fc5a6d79-ba7f-431f-b5c5-717ec385b002",
+				},
+			],
+			"r2_buckets": [
+				{
+					"binding": "MEDIA",
+					"bucket_name": "emdash-perf-fixture-media",
+				},
+			],
+			"kv_namespaces": [
+				{
+					"binding": "SESSION",
+					"id": "ff2a15805e4b48b289bc95f5badd6649",
+				},
+			],
+		},
 		"d1_placed": {
 			"name": "emdash-perf-fixture-d1-placed",
 			"vars": {
