@@ -31,6 +31,21 @@
 			"id": "ff2a15805e4b48b289bc95f5badd6649",
 		},
 	],
+	"observability": {
+		"enabled": true,
+		"head_sampling_rate": 1,
+		"logs": {
+			"enabled": true,
+			"head_sampling_rate": 1,
+			"invocation_logs": true,
+			"persist": true,
+		},
+		"traces": {
+			"enabled": true,
+			"head_sampling_rate": 1,
+			"persist": true,
+		},
+	},
 	"env": {
 		"d1_matched_default": {
 			"name": "emdash-perf-fixture-d1-dfw-default",
@@ -58,6 +73,21 @@
 					"id": "ff2a15805e4b48b289bc95f5badd6649",
 				},
 			],
+			"observability": {
+				"enabled": true,
+				"head_sampling_rate": 1,
+				"logs": {
+					"enabled": true,
+					"head_sampling_rate": 1,
+					"invocation_logs": true,
+					"persist": true,
+				},
+				"traces": {
+					"enabled": true,
+					"head_sampling_rate": 1,
+					"persist": true,
+				},
+			},
 		},
 		"d1_matched": {
 			"name": "emdash-perf-fixture-d1-dfw",
@@ -88,6 +118,21 @@
 					"id": "ff2a15805e4b48b289bc95f5badd6649",
 				},
 			],
+			"observability": {
+				"enabled": true,
+				"head_sampling_rate": 1,
+				"logs": {
+					"enabled": true,
+					"head_sampling_rate": 1,
+					"invocation_logs": true,
+					"persist": true,
+				},
+				"traces": {
+					"enabled": true,
+					"head_sampling_rate": 1,
+					"persist": true,
+				},
+			},
 		},
 		"d1_placed": {
 			"name": "emdash-perf-fixture-d1-placed",
@@ -118,6 +163,21 @@
 					"id": "ff2a15805e4b48b289bc95f5badd6649",
 				},
 			],
+			"observability": {
+				"enabled": true,
+				"head_sampling_rate": 1,
+				"logs": {
+					"enabled": true,
+					"head_sampling_rate": 1,
+					"invocation_logs": true,
+					"persist": true,
+				},
+				"traces": {
+					"enabled": true,
+					"head_sampling_rate": 1,
+					"persist": true,
+				},
+			},
 		},
 		"do": {
 			"name": "emdash-perf-fixture-do",
@@ -152,6 +212,21 @@
 					"id": "ff2a15805e4b48b289bc95f5badd6649",
 				},
 			],
+			"observability": {
+				"enabled": true,
+				"head_sampling_rate": 1,
+				"logs": {
+					"enabled": true,
+					"head_sampling_rate": 1,
+					"invocation_logs": true,
+					"persist": true,
+				},
+				"traces": {
+					"enabled": true,
+					"head_sampling_rate": 1,
+					"persist": true,
+				},
+			},
 		},
 	},
 }
