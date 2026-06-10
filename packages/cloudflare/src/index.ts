@@ -35,6 +35,7 @@
 
 import type { AuthDescriptor, DatabaseDescriptor, StorageDescriptor } from "emdash";
 
+import type { DurableObjectSqliteConfig } from "./db/do-sqlite.js";
 import type { PreviewDOConfig } from "./db/do-types.js";
 
 /**
@@ -164,6 +165,23 @@ export function d1(config: D1Config): DatabaseDescriptor {
 		config,
 		type: "sqlite",
 		supportsRequestScope: true,
+	};
+}
+
+export type { DurableObjectSqliteConfig } from "./db/do-sqlite.js";
+
+/**
+ * Durable Object SQLite database adapter.
+ *
+ * This adapter is for Workers that render the whole EmDash app inside a
+ * SQLite-backed Durable Object. Database queries use the object's colocated
+ * `ctx.storage.sql` directly instead of calling D1 or proxying SQL over RPC.
+ */
+export function durableObjectSqlite(config: DurableObjectSqliteConfig): DatabaseDescriptor {
+	return {
+		entrypoint: "@emdash-cms/cloudflare/db/do-sqlite",
+		config,
+		type: "sqlite",
 	};
 }
 

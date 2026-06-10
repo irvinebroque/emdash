@@ -30,6 +30,8 @@ const store: CacheStore =
 		return wm;
 	})();
 
+const requestCacheDisabled = import.meta.env.EMDASH_DISABLE_REQUEST_CACHE === "1";
+
 /**
  * Return a cached result for `key` if one exists in the current
  * request scope, otherwise call `fn`, cache its promise, and return it.
@@ -38,6 +40,8 @@ const store: CacheStore =
  * with the same key share a single in-flight query.
  */
 export function requestCached<T>(key: string, fn: () => Promise<T>): Promise<T> {
+	if (requestCacheDisabled) return fn();
+
 	const ctx = getRequestContext();
 	if (!ctx) return fn();
 
@@ -77,6 +81,8 @@ export function requestCached<T>(key: string, fn: () => Promise<T>): Promise<T> 
  * No-ops outside a request context.
  */
 export function peekRequestCache<T>(key: string): Promise<T> | undefined {
+	if (requestCacheDisabled) return undefined;
+
 	const ctx = getRequestContext();
 	if (!ctx) return undefined;
 	const cache = store.get(ctx);
@@ -99,6 +105,8 @@ export function peekRequestCache<T>(key: string): Promise<T> | undefined {
  * in flight, its promise wins.
  */
 export function setRequestCacheEntry<T>(key: string, value: T): void {
+	if (requestCacheDisabled) return;
+
 	const ctx = getRequestContext();
 	if (!ctx) return;
 
@@ -129,6 +137,8 @@ export function setRequestCacheEntry<T>(key: string, value: T): void {
  * No-ops outside a request context.
  */
 export function clearRequestCacheEntry(key: string): void {
+	if (requestCacheDisabled) return;
+
 	const ctx = getRequestContext();
 	if (!ctx) return;
 	const cache = store.get(ctx);
