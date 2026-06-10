@@ -25,6 +25,10 @@
       "types": "./dist/db/playground.d.mts",
       "default": "./dist/db/playground.mjs"
     },
+    "./db/do-sqlite": {
+      "types": "./dist/db/do-sqlite.d.mts",
+      "default": "./dist/db/do-sqlite.mjs"
+    },
     "./db/playground-middleware": {
       "types": "./dist/db/playground-middleware.d.mts",
       "default": "./dist/db/playground-middleware.mjs"

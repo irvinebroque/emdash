@@ -1,7 +1,7 @@
 import cloudflare from "@astrojs/cloudflare";
 import node from "@astrojs/node";
 import react from "@astrojs/react";
-import { d1, r2 } from "@emdash-cms/cloudflare";
+import { d1, durableObjectSqlite, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig } from "astro/config";
 import emdash, { local } from "emdash/astro";
 import { sqlite } from "emdash/db";
@@ -21,14 +21,21 @@ const d1Integration = emdash({
 	storage: r2({ binding: "MEDIA" }),
 });
 
+const durableObjectIntegration = emdash({
+	database: durableObjectSqlite({ binding: "APP", name: "default" }),
+	storage: r2({ binding: "MEDIA" }),
+});
+
+const cloudflareIntegration = target === "do" ? durableObjectIntegration : d1Integration;
+
 export default defineConfig({
 	output: "server",
 	adapter:
-		target === "d1"
+		target === "d1" || target === "do"
 			? cloudflare()
 			: node({
 					mode: "standalone",
 				}),
-	integrations: [react(), target === "d1" ? d1Integration : sqliteIntegration],
+	integrations: [react(), target === "sqlite" ? sqliteIntegration : cloudflareIntegration],
 	devToolbar: { enabled: false },
 });

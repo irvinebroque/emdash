@@ -15,7 +15,7 @@ if (!page) {
 	return Astro.redirect("/404");
 }
 
-Astro.cache.set(cacheHint);
+if (import.meta.env.EMDASH_FIXTURE_CACHE !== "0") Astro.cache.set(cacheHint);
 ---
 
 <Base

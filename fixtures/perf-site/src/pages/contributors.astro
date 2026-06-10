@@ -9,7 +9,7 @@ import Base from "../layouts/Base.astro";
 const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
 	orderBy: { published_at: "desc" },
 });
-Astro.cache.set(cacheHint);
+if (import.meta.env.EMDASH_FIXTURE_CACHE !== "0") Astro.cache.set(cacheHint);
 
 const rows = posts.map((post) => ({ post, bylines: post.data.bylines ?? [] }));
 
